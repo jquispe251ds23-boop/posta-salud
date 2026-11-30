@@ -62,7 +62,7 @@
                 <tr>
                     <td>{{ \Carbon\Carbon::parse($cita->fecha_hora)->format('d/m/Y') }}</td>
                     <td>{{ \Carbon\Carbon::parse($cita->fecha_hora)->format('H:i') }}</td>
-                    <td>{{ $cita->paciente->nombreCompleto() }}</td>
+                    <td>{{ $cita->paciente->apellidos }}, {{ $cita->paciente->nombres }}</td>
                     <td>{{ ucfirst($cita->estado) }}</td>
                 </tr>
             @empty
