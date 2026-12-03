@@ -26,3 +26,23 @@ Comando: php artisan migrate:fresh --seed
 | admin@posta.test      | administrador   | password   |
 | medico@posta.test     | personal_medico | password   |
 | recepcion@posta.test  | recepcion       | password   |
+
+## Cuentas de prueba (Guía 05)
+
+Todas las cuentas sembradas usan la contraseña `password`:
+
+| Rol | Correo | Contraseña |
+|-----|--------|------------|
+| Administrador | `admin@posta.test` | `password` |
+| Recepción | `recepcion@posta.test` | `password` |
+| Médico | `medico@posta.test` | `password` |
+
+## Matriz de permisos por rol (RF03)
+
+| Módulo / Acción | Administrador | Recepción | Médico |
+|-----------------|:-------------:|:---------:|:------:|
+| Pacientes — ver listado y ficha (`index`, `show`) | Sí | Sí | Sí |
+| Pacientes — registrar y editar (`create`, `store`, `edit`, `update`) | Sí | Sí | No (403) |
+| Pacientes — eliminar (`destroy`) | Sí | No (403) | No (403) |
+| Personal médico — gestión completa | Sí | No (403) | No (403) |
+| Usuarios — gestión completa (RF02) | Sí | No (403) | No (403) |
